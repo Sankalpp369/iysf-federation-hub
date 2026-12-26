@@ -1,81 +1,39 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Nav, Footer } from "../components/site-chrome";
-import {
-  TrackHeader,
-  TiersGrid,
-  GuidesList,
-  SupportingContent,
-  ClosingCta,
-} from "../components/academy-shared";
+import { Nav, Footer, IYSF } from "../components/site-chrome";
+import { SourceContent, DocumentSlot } from "../components/source-content";
+import source from "../../content/academy/judging.md?raw";
 
-export const Route = createFileRoute("/academy/judging")({
-  head: () => ({
-    meta: [
-      { title: "Judging — IYSF Academy" },
-      {
-        name: "description",
-        content:
-          "Judging certification standards, scoring rubrics, and guides for IYSF-registered officials.",
-      },
-      { property: "og:title", content: "Judging — IYSF Academy" },
-      {
-        property: "og:description",
-        content: "Judging certification standards and scoring rubrics for IYSF officials.",
-      },
-    ],
-  }),
-  component: JudgingTrack,
-});
-
-const COLOR = "#4298D3";
-
-const TIERS = [
-  {
-    name: "International (A-Level)",
-    desc: "Certified directly by IYSF and includes a 2-year IYSF membership ($50). Recommended for world championships and continental cups. Every national federation must have at least one A-level judge as liaison and Head Judge, and all A-level judges are listed on the IYSF website.",
-  },
-  {
-    name: "National (B-Level)",
-    desc: "Trained and certified by the national federation. Judges national championships.",
-  },
-  {
-    name: "Local/Regional (C-Level)",
-    desc: "Trained and certified by the national federation. Judges regional and local events.",
-  },
-];
-
-const GUIDES = [
-  { title: "Judging Standards Guide", desc: "The complete framework used across IYSF events.", pdf: "/documents/academy/judging/judging-standards-guide.pdf" },
-  { title: "Scoring Rubric", desc: "Reference rubric for pose difficulty, execution, and form.", pdf: "/documents/academy/judging/scoring-rubric.pdf" },
-  { title: "Officiating Protocol", desc: "Conduct and procedure at sanctioned competitions.", pdf: "/documents/academy/judging/officiating-protocol.pdf" },
-  { title: "Recertification Handbook", desc: "Requirements and cycle for maintaining status.", pdf: "/documents/academy/judging/recertification-handbook.pdf" },
-];
+export const Route = createFileRoute("/academy/judging")({ component: JudgingTrack });
 
 function JudgingTrack() {
   return (
     <div className="min-h-screen bg-white">
       <Nav />
-      <TrackHeader
-        track="Judging"
-        color={COLOR}
-        heading="Judging"
-        sub="Certification standards, scoring rubrics, and officiating protocol for IYSF judges."
-      />
-      <TiersGrid
-        tiers={TIERS}
-        color={COLOR}
-        note="A judge cannot officiate a competition involving a relative. Certified judges may not also serve as a coach."
-      />
-      <GuidesList guides={GUIDES} color={COLOR} track="Judging" />
-      <SupportingContent track="Judging" color={COLOR} />
-      <ClosingCta
-        track="Judging"
-        color={COLOR}
-        primaryLabel="Download Judging Guide PDF"
-        primaryHref="/documents/academy/judging/judging-standards-guide.pdf"
-        relatedTo="/rules"
-        relatedLabel="Judging criteria in the rulebook"
-      />
+      <main>
+        <header className="bg-[#FAFAFA]">
+          <div className="mx-auto max-w-[1100px] px-5 py-12 md:px-8 md:py-16">
+            <p
+              className="text-[11px] font-bold uppercase tracking-[.2em]"
+              style={{ color: IYSF.blue }}
+            >
+              Education · Judging
+            </p>
+            <h1
+              className="mt-3 text-4xl font-extrabold md:text-6xl"
+              style={{ fontFamily: "var(--font-display)", color: IYSF.charcoal }}
+            >
+              Judging
+            </h1>
+          </div>
+        </header>
+        <section className="mx-auto max-w-[1100px] space-y-6 px-5 py-10 md:px-8 md:py-14">
+          <SourceContent source={source} />
+          <DocumentSlot
+            label="Judging document coming soon"
+            path="/documents/academy/judging/judging-document.pdf"
+          />
+        </section>
+      </main>
       <Footer />
     </div>
   );

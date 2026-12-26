@@ -120,6 +120,21 @@ function Hero({ settings }: { settings?: any }) {
   );
 }
 
+function HomeLetter() {
+  return (
+    <section aria-label="Letter" className="flex min-h-[60svh] items-center bg-white">
+      <div className="mx-auto grid w-full max-w-[1100px] gap-8 border-l-4 px-5 py-12 md:grid-cols-[minmax(0,1fr)_220px] md:items-center md:px-8 md:py-16" style={{ borderColor: IYSF.magenta }}>
+        <div>
+          <p className="text-[11px] font-bold uppercase tracking-[.2em]" style={{ color: IYSF.magenta }}>Letter</p>
+          <p className="mt-5 max-w-3xl text-[24px] font-semibold leading-relaxed md:text-[32px]" style={{ fontFamily: "var(--font-display)", color: IYSF.charcoal }}>Letter content coming soon</p>
+          <p className="mt-6 text-sm text-[#414042]/75">Signer name and role coming soon</p>
+        </div>
+        <div className="flex aspect-square max-w-[180px] items-center justify-center rounded-full border border-dashed border-black/20 bg-[#FAFAFA] text-center text-xs text-[#414042]/70">Photo coming soon</div>
+      </div>
+    </section>
+  );
+}
+
 function MissionStrip({ text }: { text?: string }) {
   return (
     <section className="bg-white" style={{ borderBottom: `1px solid ${IYSF.blueLine}` }}>
@@ -407,6 +422,7 @@ function Index() {
       <Nav />
       <main>
         <Hero settings={homeSettings} />
+      <HomeLetter />
         {sectionOrder.map((name: string, index: number) => <div key={`${name}-${index}`}>{sectionMap[name]}</div>)}
       </main>
       <Footer />

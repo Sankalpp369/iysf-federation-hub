@@ -1,7 +1,8 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { FileDown } from "lucide-react";
-import { PageShell, PageHeader, Section, Prose, InfoCard } from "../components/page-shell";
+import { PageShell, PageHeader, Section } from "../components/page-shell";
 import { IYSF } from "../components/site-chrome";
+import statutesSource from "../data/iysf-statutes.txt?raw";
 
 export const Route = createFileRoute("/about/governance")({
   head: () => ({
@@ -9,13 +10,12 @@ export const Route = createFileRoute("/about/governance")({
       { title: "Governance — How IYSF Is Structured" },
       {
         name: "description",
-        content:
-          "IYSF is a Swiss non-profit association seated in Lausanne. Read about the Plenary Assembly, Management Committee, Athletes' Commission and other governing bodies.",
+        content: "The International Yoga Sports Federation Statutes, revised June 8, 2013.",
       },
       { property: "og:title", content: "Governance — IYSF" },
       {
         property: "og:description",
-        content: "Legal status and governing bodies of the International Yoga Sports Federation.",
+        content: "The International Yoga Sports Federation Statutes.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -24,120 +24,90 @@ export const Route = createFileRoute("/about/governance")({
   component: GovernancePage,
 });
 
-const BODIES = [
-  {
-    name: "Plenary Assembly",
-    accent: IYSF.blue,
-    desc: "The federation's highest decision-making body, bringing together representatives of member federations to set policy and elect leadership.",
-  },
-  {
-    name: "Management Committee (Executive Committee)",
-    accent: IYSF.orange,
-    desc: "Responsible for the federation's day-to-day direction, championship oversight, and strategic priorities between Assembly sessions.",
-  },
-  {
-    name: "Athletes' Commission",
-    accent: IYSF.magenta,
-    desc: "Gives competing athletes a formal voice in governance — the Commission elects a male and female representative who sit on the Management Committee itself, ensuring athlete perspective reaches the top of the organization.",
-  },
-  {
-    name: "Technical Committee",
-    accent: IYSF.blue,
-    desc: "Maintains and interprets the sport's technical rules and scoring standards, and oversees judge training and consistency across competitions.",
-  },
-  {
-    name: "Anti-Doping Commission",
-    accent: IYSF.charcoal,
-    desc: "Oversees the federation's anti-doping policy and compliance.",
-  },
-  {
-    name: "Disciplinary Commission",
-    accent: IYSF.charcoal,
-    desc: "Handles conduct and disciplinary matters under the federation's rules.",
-  },
-  {
-    name: "Continental Councils",
-    accent: IYSF.orange,
-    desc: "Regional bodies that can be established, subject to Plenary Assembly approval, to support federation activity and qualification pathways within a given continent.",
-  },
-];
+type StatuteSection = { title: string; paragraphs: string[] };
+
+function cleanPdfText(text: string) {
+  return text
+    .replace(/\f/g, "\n")
+    .replace(/\uFFFD/g, "•")
+    .split(/\r?\n/)
+    .filter((line) => !/^\s*\d+\s*$/.test(line))
+    .filter((line) => !/^\s*IYSF Statutes\s+\d+\s*$/i.test(line))
+    .join("\n");
+}
+
+function paragraphsFrom(text: string) {
+  return text
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.replace(/\s*\n\s*/g, " ").trim())
+    .filter(Boolean);
+}
+
+function getStatuteSections(source: string): StatuteSection[] {
+  const cleaned = cleanPdfText(source);
+  const preambleStart = cleaned.search(/(?:^|\n)\s*[\u00B7•]?\s*Preamble\s*\n/i);
+  if (preambleStart < 0) return [];
+  const body = cleaned.slice(preambleStart).replace(/^\s*[\u00B7•]?\s*Preamble\s*\n/i, "");
+  const chapterPattern = /^\s*[\u00B7•]?\s*((?:I{1,3}|IV|V|VI{1,3}|VII|VIII))\.\s+(.+?)\s*$/gm;
+  const chapters = [...body.matchAll(chapterPattern)];
+  const sections: StatuteSection[] = [];
+  const preambleEnd = chapters[0]?.index ?? body.length;
+  sections.push({ title: "Preamble", paragraphs: paragraphsFrom(body.slice(0, preambleEnd)) });
+
+  chapters.forEach((chapter, index) => {
+    const start = (chapter.index ?? 0) + chapter[0].length;
+    const end = chapters[index + 1]?.index ?? body.length;
+    sections.push({
+      title: `${chapter[1]}. ${chapter[2]}`,
+      paragraphs: paragraphsFrom(body.slice(start, end)),
+    });
+  });
+  return sections;
+}
 
 function GovernancePage() {
+  const sections = getStatuteSections(statutesSource);
+
   return (
-    <PageShell>
+    <PageShell compact>
       <PageHeader
+        compact
         kicker="About — Governance"
         title="How IYSF is structured"
-        sub="A non-profit association governed under Article 60ff of the Swiss Civil Code, with its legal seat in Lausanne, Switzerland."
+        sub="The International Yoga Sports Federation Statutes, revised June 8, 2013."
       />
 
-      <Section heading="Legal status" tint>
-        <Prose>
-          <p>
-            IYSF is a non-profit association governed under Article 60ff of the Swiss Civil Code,
-            with its legal seat in Lausanne, Switzerland. It was constituted on April 29, 2013, with
-            its founding Statutes adopted that same day and amended at Congress on June 8, 2013.
+      <Section compact>
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <p className="max-w-[720px] text-[15px] leading-relaxed md:text-base" style={{ color: IYSF.charcoal }}>
+            The International Yoga Sports Federation ("IYSF") has been constituted on April 29, 2013, as a non-profit Association under Swiss law with its seat in Lausanne.
           </p>
-        </Prose>
-        <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { k: "Legal form", v: "Non-profit association (Art. 60ff, Swiss Civil Code)" },
-            { k: "Seat", v: "Lausanne, Switzerland" },
-            { k: "Constituted", v: "29 April 2013" },
-            { k: "Statutes amended", v: "8 June 2013" },
-          ].map((row) => (
-            <div
-              key={row.k}
-              className="rounded-[12px] border bg-white p-5"
-              style={{ borderColor: IYSF.blueLine }}
-            >
-              <dt
-                className="text-[10.5px] font-semibold uppercase tracking-[0.18em]"
-                style={{ color: IYSF.charcoal }}
-              >
-                {row.k}
-              </dt>
-              <dd
-                className="mt-2 text-[15px]"
-                style={{ fontFamily: "var(--font-display)", fontWeight: 700, color: "#414042" }}
-              >
-                {row.v}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </Section>
+          <a
+            href="/documents/governance/IYSF_Statutes.pdf"
+            download
+            className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold"
+            style={{ background: IYSF.orange, color: IYSF.charcoal }}
+          >
+            <FileDown size={16} aria-hidden="true" />
+            Download statutes
+          </a>
+        </div>
 
-      <Section kicker="Structure" heading="Governing bodies" accent={IYSF.magenta}>
-        <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {BODIES.map((b) => (
-            <li key={b.name}>
-              <InfoCard title={b.name} accent={b.accent}>
-                {b.desc}
-              </InfoCard>
-            </li>
+        <div className="space-y-3">
+          {sections.map((section, index) => (
+            <details key={section.title} className="group rounded-[12px] border bg-white" style={{ borderColor: IYSF.blueLine }}>
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold marker:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+                <span style={{ color: IYSF.charcoal }}>{section.title}</span>
+                <span className="text-xl leading-none text-[#4298D3] transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <div className="space-y-3 border-t px-5 py-5 text-sm leading-relaxed md:text-[15px]" style={{ color: IYSF.charcoal, borderColor: IYSF.blueLine }}>
+                {section.paragraphs.map((paragraph, paragraphIndex) => (
+                  <p key={`${index}-${paragraphIndex}`}>{paragraph}</p>
+                ))}
+              </div>
+            </details>
           ))}
-        </ul>
-      </Section>
-
-      <Section heading="Statutes & documents" tint>
-        <Prose>
-          <p>
-            The full Statutes will be published here once the document is finalized. In the meantime,
-            the competition rulebook is available on the{" "}
-            <Link to="/rules" className="font-semibold hover:underline" style={{ color: IYSF.blue }}>
-              Rules
-            </Link>{" "}
-            page.
-          </p>
-        </Prose>
-        <span
-          className="mt-6 inline-flex items-center gap-2 rounded-[10px] border border-dashed px-4 py-2.5 text-sm font-semibold"
-          style={{ borderColor: IYSF.blueLine, color: IYSF.charcoal }}
-        >
-          <FileDown size={15} aria-hidden="true" />
-          Full Statutes (PDF)
-        </span>
+        </div>
       </Section>
     </PageShell>
   );

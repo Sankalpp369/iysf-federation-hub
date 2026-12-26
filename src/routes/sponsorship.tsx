@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Quote } from "lucide-react";
 import { PageHeader, PageShell, Prose, Section } from "../components/page-shell";
@@ -47,18 +46,6 @@ function SponsorButtons() {
   );
 }
 
-function LetterRest({ children }: { children: React.ReactNode }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <div className={open ? "" : "max-sm:hidden"}>{children}</div>
-      <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="rounded-lg border px-4 py-2 text-[14px] font-bold sm:hidden" style={{ borderColor: IYSF.blueLine, color: IYSF.charcoal }}>
-        {open ? "Collapse letter" : "Read full letter"}
-      </button>
-    </>
-  );
-}
-
 function SponsorshipPage() {
   return (
     <PageShell>
@@ -82,23 +69,15 @@ function SponsorshipPage() {
         </div>
       </Section>
 
-      <Section>
-        <div id="sponsor-inquiry" className="grid gap-8 md:grid-cols-[0.8fr_1.2fr]">
-          <div>
-            <h2 className="text-[24px] md:text-[30px]" style={{ fontFamily: "var(--font-display)", fontWeight: 800, color: IYSF.charcoal }}>Become a sponsor</h2>
-            <p className="mt-3 text-sm leading-relaxed" style={{ color: IYSF.charcoal }}>Tell us about your organisation and preferred sponsorship level. The IYSF team will follow up with availability and next steps.</p>
-          </div>
-          <InquiryForm kind="sponsorship" />
-        </div>
-      </Section>
-
       <Section tint>
-        <Prose>
+        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(340px,0.8fr)] lg:gap-12">
+          <article className="min-w-0">
+            <h2 className="mb-6 text-[24px] md:text-[30px]" style={{ fontFamily: "var(--font-display)", fontWeight: 800, color: IYSF.charcoal }}>Sponsorship letter</h2>
+            <Prose>
           <p>Dear Friends,</p>
 
           <p>It is with great excitement, humility, and a deeply grateful heart that I invite you to join us for the <strong>{WORLD_CHAMPIONSHIP_2026.name}</strong>.</p>
 
-          <LetterRest>
           <p>Seventeen World Championships when I look back, I often ask myself how a dream that began in <strong>2003</strong> could have come this far.</p>
 
           <p>At that time, it was simply an idea in my heart to create a healthy sport through Yoga Asana, where children, adults, and Masters could challenge themselves, develop discipline, learn respect, and, most importantly, <strong>become better human beings.</strong></p>
@@ -164,12 +143,22 @@ function SponsorshipPage() {
 
           <p><strong>Rajashree Choudhury</strong><br />President<br /><strong>International Yoga Sports Federation (IYSF)</strong></p>
 
-          </LetterRest>
-
           <div className="pt-5">
             <SponsorButtons />
           </div>
-        </Prose>
+            </Prose>
+          </article>
+
+          <aside
+            id="sponsor-inquiry"
+            className="h-fit rounded-[12px] border bg-white p-5 shadow-sm sm:p-6 lg:sticky lg:top-28"
+            style={{ borderColor: IYSF.blueLine, boxShadow: IYSF.blueShadow }}
+          >
+            <h2 className="text-[24px] md:text-[30px]" style={{ fontFamily: "var(--font-display)", fontWeight: 800, color: IYSF.charcoal }}>Become a sponsor</h2>
+            <p className="mb-5 mt-2 text-sm leading-relaxed" style={{ color: IYSF.charcoal }}>Tell us about your organisation and preferred sponsorship level. The IYSF team will follow up with availability and next steps.</p>
+            <InquiryForm kind="sponsorship" />
+          </aside>
+        </div>
       </Section>
     </PageShell>
   );

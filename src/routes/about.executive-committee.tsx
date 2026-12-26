@@ -69,14 +69,15 @@ const HONORARY = [
 
 function ExecutiveCommitteePage() {
   return (
-    <PageShell>
+    <PageShell compact>
       <PageHeader
+        compact
         kicker="About — Executive Committee"
         title="Executive Committee"
         sub="Responsible for the federation's overall direction, from championship oversight to the ongoing pursuit of Olympic-track recognition."
       />
 
-      <Section>
+      <Section compact>
         <Prose>
           <p>
             IYSF's Executive Committee is responsible for the federation's overall direction, from
@@ -96,7 +97,7 @@ function ExecutiveCommitteePage() {
 
       </Section>
 
-      <Section heading="Honorary members" tint>
+      <Section compact heading="Honorary members" tint>
         <ul className="grid grid-cols-2 gap-2 sm:hidden">
           {HONORARY.map(([name, country, role]) => (
             <li key={name} className="rounded-[12px] border bg-white p-4" style={{ borderColor: IYSF.blueLine }}>

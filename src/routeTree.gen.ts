@@ -24,6 +24,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SponsorshipRouteImport } from './routes/sponsorship'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AboutAthletesRouteImport } from './routes/about.athletes'
 import { Route as AboutAthletesCommissionRouteImport } from './routes/about.athletes-commission'
 import { Route as AboutChampionsRouteImport } from './routes/about.champions'
 import { Route as AboutExecutiveCommitteeRouteImport } from './routes/about.executive-committee'
@@ -41,13 +42,13 @@ import { Route as DirectoryIndexRouteImport } from './routes/directory.index'
 import { Route as DirectorySlugRouteImport } from './routes/directory.$slug'
 import { Route as EventsIndexRouteImport } from './routes/events.index'
 import { Route as EventsSlugRouteImport } from './routes/events.$slug'
-import { Route as EventsWorldChampionship2026RouteImport } from './routes/events.world-championship-2026'
 import { Route as NewsIndexRouteImport } from './routes/news.index'
 import { Route as NewsSlugRouteImport } from './routes/news.$slug'
 import { Route as NewsRssDotxmlRouteImport } from './routes/news.rss[.]xml'
 import { Route as OfficialsIndexRouteImport } from './routes/officials.index'
 import { Route as ResultsIndexRouteImport } from './routes/results.index'
 import { Route as ResultsSlugRouteImport } from './routes/results.$slug'
+import { Route as Results16thWcys2025RouteImport } from './routes/results.16th-wcys-2025'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminSectionRouteImport } from './routes/_authenticated/admin.$section'
 import { Route as AuthenticatedAdminMediaRouteImport } from './routes/_authenticated/admin.media'
@@ -131,6 +132,11 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AboutAthletesRoute = AboutAthletesRouteImport.update({
+  id: '/about/athletes',
+  path: '/about/athletes',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AboutAthletesCommissionRoute = AboutAthletesCommissionRouteImport.update({
   id: '/about/athletes-commission',
@@ -219,12 +225,6 @@ const EventsSlugRoute = EventsSlugRouteImport.update({
   path: '/events/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EventsWorldChampionship2026Route =
-  EventsWorldChampionship2026RouteImport.update({
-    id: '/events/world-championship-2026',
-    path: '/events/world-championship-2026',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const NewsIndexRoute = NewsIndexRouteImport.update({
   id: '/news/',
   path: '/news/',
@@ -253,6 +253,11 @@ const ResultsIndexRoute = ResultsIndexRouteImport.update({
 const ResultsSlugRoute = ResultsSlugRouteImport.update({
   id: '/results/$slug',
   path: '/results/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Results16thWcys2025Route = Results16thWcys2025RouteImport.update({
+  id: '/results/16th-wcys-2025',
+  path: '/results/16th-wcys-2025',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
@@ -321,6 +326,7 @@ export interface FileRoutesByFullPath {
   '/sponsorship': typeof SponsorshipRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/about/athletes': typeof AboutAthletesRoute
   '/about/athletes-commission': typeof AboutAthletesCommissionRoute
   '/about/champions': typeof AboutChampionsRoute
   '/about/executive-committee': typeof AboutExecutiveCommitteeRoute
@@ -335,10 +341,10 @@ export interface FileRoutesByFullPath {
   '/academy/training': typeof AcademyTrainingRoute
   '/directory/$slug': typeof DirectorySlugRoute
   '/events/$slug': typeof EventsSlugRoute
-  '/events/world-championship-2026': typeof EventsWorldChampionship2026Route
   '/news/$slug': typeof NewsSlugRoute
   '/news/rss.xml': typeof NewsRssDotxmlRoute
   '/results/$slug': typeof ResultsSlugRoute
+  '/results/16th-wcys-2025': typeof Results16thWcys2025Route
   '/academy/': typeof AcademyIndexRoute
   '/directory/': typeof DirectoryIndexRoute
   '/events/': typeof EventsIndexRoute
@@ -368,6 +374,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sponsorship': typeof SponsorshipRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/about/athletes': typeof AboutAthletesRoute
   '/about/athletes-commission': typeof AboutAthletesCommissionRoute
   '/about/champions': typeof AboutChampionsRoute
   '/about/executive-committee': typeof AboutExecutiveCommitteeRoute
@@ -382,10 +389,10 @@ export interface FileRoutesByTo {
   '/academy/training': typeof AcademyTrainingRoute
   '/directory/$slug': typeof DirectorySlugRoute
   '/events/$slug': typeof EventsSlugRoute
-  '/events/world-championship-2026': typeof EventsWorldChampionship2026Route
   '/news/$slug': typeof NewsSlugRoute
   '/news/rss.xml': typeof NewsRssDotxmlRoute
   '/results/$slug': typeof ResultsSlugRoute
+  '/results/16th-wcys-2025': typeof Results16thWcys2025Route
   '/academy': typeof AcademyIndexRoute
   '/directory': typeof DirectoryIndexRoute
   '/events': typeof EventsIndexRoute
@@ -419,6 +426,7 @@ export interface FileRoutesById {
   '/sponsorship': typeof SponsorshipRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/about/athletes': typeof AboutAthletesRoute
   '/about/athletes-commission': typeof AboutAthletesCommissionRoute
   '/about/champions': typeof AboutChampionsRoute
   '/about/executive-committee': typeof AboutExecutiveCommitteeRoute
@@ -433,10 +441,10 @@ export interface FileRoutesById {
   '/academy/training': typeof AcademyTrainingRoute
   '/directory/$slug': typeof DirectorySlugRoute
   '/events/$slug': typeof EventsSlugRoute
-  '/events/world-championship-2026': typeof EventsWorldChampionship2026Route
   '/news/$slug': typeof NewsSlugRoute
   '/news/rss.xml': typeof NewsRssDotxmlRoute
   '/results/$slug': typeof ResultsSlugRoute
+  '/results/16th-wcys-2025': typeof Results16thWcys2025Route
   '/academy/': typeof AcademyIndexRoute
   '/directory/': typeof DirectoryIndexRoute
   '/events/': typeof EventsIndexRoute
@@ -470,6 +478,7 @@ export interface FileRouteTypes {
     | '/sponsorship'
     | '/admin'
     | '/dashboard'
+    | '/about/athletes'
     | '/about/athletes-commission'
     | '/about/champions'
     | '/about/executive-committee'
@@ -484,10 +493,10 @@ export interface FileRouteTypes {
     | '/academy/training'
     | '/directory/$slug'
     | '/events/$slug'
-    | '/events/world-championship-2026'
     | '/news/$slug'
     | '/news/rss.xml'
     | '/results/$slug'
+    | '/results/16th-wcys-2025'
     | '/academy/'
     | '/directory/'
     | '/events/'
@@ -517,6 +526,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/sponsorship'
     | '/dashboard'
+    | '/about/athletes'
     | '/about/athletes-commission'
     | '/about/champions'
     | '/about/executive-committee'
@@ -531,10 +541,10 @@ export interface FileRouteTypes {
     | '/academy/training'
     | '/directory/$slug'
     | '/events/$slug'
-    | '/events/world-championship-2026'
     | '/news/$slug'
     | '/news/rss.xml'
     | '/results/$slug'
+    | '/results/16th-wcys-2025'
     | '/academy'
     | '/directory'
     | '/events'
@@ -567,6 +577,7 @@ export interface FileRouteTypes {
     | '/sponsorship'
     | '/_authenticated/admin'
     | '/_authenticated/dashboard'
+    | '/about/athletes'
     | '/about/athletes-commission'
     | '/about/champions'
     | '/about/executive-committee'
@@ -581,10 +592,10 @@ export interface FileRouteTypes {
     | '/academy/training'
     | '/directory/$slug'
     | '/events/$slug'
-    | '/events/world-championship-2026'
     | '/news/$slug'
     | '/news/rss.xml'
     | '/results/$slug'
+    | '/results/16th-wcys-2025'
     | '/academy/'
     | '/directory/'
     | '/events/'
@@ -616,6 +627,7 @@ export interface RootRouteChildren {
   RulesRoute: typeof RulesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SponsorshipRoute: typeof SponsorshipRoute
+  AboutAthletesRoute: typeof AboutAthletesRoute
   AboutAthletesCommissionRoute: typeof AboutAthletesCommissionRoute
   AboutChampionsRoute: typeof AboutChampionsRoute
   AboutExecutiveCommitteeRoute: typeof AboutExecutiveCommitteeRoute
@@ -627,10 +639,10 @@ export interface RootRouteChildren {
   AboutYogaAsASportRoute: typeof AboutYogaAsASportRoute
   DirectorySlugRoute: typeof DirectorySlugRoute
   EventsSlugRoute: typeof EventsSlugRoute
-  EventsWorldChampionship2026Route: typeof EventsWorldChampionship2026Route
   NewsSlugRoute: typeof NewsSlugRoute
   NewsRssDotxmlRoute: typeof NewsRssDotxmlRoute
   ResultsSlugRoute: typeof ResultsSlugRoute
+  Results16thWcys2025Route: typeof Results16thWcys2025Route
   DirectoryIndexRoute: typeof DirectoryIndexRoute
   EventsIndexRoute: typeof EventsIndexRoute
   NewsIndexRoute: typeof NewsIndexRoute
@@ -745,6 +757,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/dashboard'
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/about/athletes': {
+      id: '/about/athletes'
+      path: '/about/athletes'
+      fullPath: '/about/athletes'
+      preLoaderRoute: typeof AboutAthletesRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/about/athletes-commission': {
       id: '/about/athletes-commission'
@@ -865,13 +884,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/events/world-championship-2026': {
-      id: '/events/world-championship-2026'
-      path: '/events/world-championship-2026'
-      fullPath: '/events/world-championship-2026'
-      preLoaderRoute: typeof EventsWorldChampionship2026RouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/news/': {
       id: '/news/'
       path: '/news'
@@ -912,6 +924,13 @@ declare module '@tanstack/react-router' {
       path: '/results/$slug'
       fullPath: '/results/$slug'
       preLoaderRoute: typeof ResultsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/results/16th-wcys-2025': {
+      id: '/results/16th-wcys-2025'
+      path: '/results/16th-wcys-2025'
+      fullPath: '/results/16th-wcys-2025'
+      preLoaderRoute: typeof Results16thWcys2025RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin/': {
@@ -1049,6 +1068,7 @@ const rootRouteChildren: RootRouteChildren = {
   RulesRoute: RulesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SponsorshipRoute: SponsorshipRoute,
+  AboutAthletesRoute: AboutAthletesRoute,
   AboutAthletesCommissionRoute: AboutAthletesCommissionRoute,
   AboutChampionsRoute: AboutChampionsRoute,
   AboutExecutiveCommitteeRoute: AboutExecutiveCommitteeRoute,
@@ -1060,10 +1080,10 @@ const rootRouteChildren: RootRouteChildren = {
   AboutYogaAsASportRoute: AboutYogaAsASportRoute,
   DirectorySlugRoute: DirectorySlugRoute,
   EventsSlugRoute: EventsSlugRoute,
-  EventsWorldChampionship2026Route: EventsWorldChampionship2026Route,
   NewsSlugRoute: NewsSlugRoute,
   NewsRssDotxmlRoute: NewsRssDotxmlRoute,
   ResultsSlugRoute: ResultsSlugRoute,
+  Results16thWcys2025Route: Results16thWcys2025Route,
   DirectoryIndexRoute: DirectoryIndexRoute,
   EventsIndexRoute: EventsIndexRoute,
   NewsIndexRoute: NewsIndexRoute,

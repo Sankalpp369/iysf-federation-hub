@@ -44,108 +44,32 @@ function useHydrated() {
   return h;
 }
 
-const POSES = [
-  "M60 12a7 7 0 1 0 0.1 0M60 20v34M60 26 34 40M60 26l26 14M60 54 42 92M60 54l18 38",
-  "M52 14a7 7 0 1 0 .1 0M52 22v26M52 28l30-8M52 28 26 40M52 48 30 88M52 48l38 12",
-  "M70 10a7 7 0 1 0 .1 0M70 18v30M70 24 40 24M70 24l22 16M70 48 52 92M70 48l14 42",
-];
-
-function PoseBackdrop() {
-  const reduced = usePrefersReducedMotion();
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    if (reduced) return;
-    const t = setInterval(() => setI((v) => (v + 1) % POSES.length), 5200);
-    return () => clearInterval(t);
-  }, [reduced]);
-  return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      <svg
-        viewBox="0 0 120 100"
-        className="absolute -right-10 top-1/2 h-[120%] -translate-y-1/2 opacity-[0.09] md:right-[6%]"
-        preserveAspectRatio="xMidYMid meet"
-      >
-        {POSES.map((d, idx) => (
-          <path
-            key={idx}
-            d={d}
-            fill="none"
-            stroke="#414042"
-            strokeWidth="1.1"
-            strokeLinecap="round"
-            style={{
-              opacity: reduced ? (idx === 0 ? 1 : 0) : idx === i ? 1 : 0,
-              transition: "opacity 2200ms ease-in-out",
-            }}
-          />
-        ))}
-      </svg>
-    </div>
-  );
-}
-
 function Hero() {
-  const reduced = usePrefersReducedMotion();
-  const [shown, setShown] = useState(reduced);
-  useEffect(() => {
-    if (reduced) {
-      setShown(true);
-      return;
-    }
-    const t = setTimeout(() => setShown(true), 60);
-    return () => clearTimeout(t);
-  }, [reduced]);
-
-  const words = "The International Yoga Sports Federation".split(" ");
-
   return (
-    <section className="relative flex min-h-[88svh] items-center bg-white">
-      <PoseBackdrop />
-      <div className="relative mx-auto w-full max-w-[1240px] px-5 py-24 md:px-8 md:py-32">
-        <div
-          className="mb-5 text-[11px] font-semibold uppercase tracking-[0.22em]"
-          style={{ color: "#DE007A" }}
-        >
-          Our history
-        </div>
-        <h1
-          className="max-w-[16ch] text-[38px] leading-[1.02] tracking-[-0.02em] md:text-[76px]"
-          style={{ fontFamily: "var(--font-display)", fontWeight: 800, color: "#414042" }}
-        >
-          {words.map((w, i) => (
-            <span
-              key={i}
-              className="inline-block"
-              style={
-                reduced
-                  ? undefined
-                  : {
-                      opacity: shown ? 1 : 0,
-                      transform: shown ? "none" : "translateY(20px)",
-                      transition: `opacity 620ms ease-out ${i * 85}ms, transform 620ms cubic-bezier(.2,.7,.3,1) ${i * 85}ms`,
-                    }
-              }
-            >
-              {w}&nbsp;
-            </span>
-          ))}
-        </h1>
-        <p
-          className="mt-7 max-w-[680px] text-[17px] leading-relaxed md:text-[20px]"
-          style={{ color: "#414042" }}
-        >
-          The global governing body for yoga āsana sport — a discipline that honors the art of
-          stillness in motion.
-        </p>
-        <p className="mt-5 max-w-[620px] text-base leading-relaxed" style={{ color: "#414042" }}>
-          We promote excellence in yogasana competition, grounded in integrity, inclusivity, and
-          unity across generations. Since 2003, IYSF has been guiding the evolution of yoga as an
-          international sport.
-        </p>
+    <section className="bg-[#FAFAFA]">
+      <div className="mx-auto w-full max-w-[1240px] px-5 py-12 md:px-8 md:py-16">
+        <div className="max-w-[720px]">
+          <div className="mb-5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#DE007A]">OUR HISTORY</div>
+          <h1
+            className="max-w-[16ch] text-[38px] leading-[1.02] tracking-[-0.02em] text-[#414042] md:text-[64px]"
+            style={{ fontFamily: "var(--font-display)", fontWeight: 800 }}
+          >
+            The International Yoga Sports Federation
+          </h1>
+          <p className="mt-6 max-w-[680px] text-[17px] leading-relaxed text-[#414042]/90 md:text-[20px]">
+            The global governing body for yoga āsana sport — a discipline that honors the art of
+            stillness in motion.
+          </p>
+          <p className="mt-4 max-w-[620px] text-base leading-relaxed text-[#414042]/85">
+            We promote excellence in yogasana competition, grounded in integrity, inclusivity, and
+            unity across generations. Since 2003, IYSF has been guiding the evolution of yoga as an
+            international sport.
+          </p>
 
-        <div className="mt-14 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em]" style={{ color: "#414042" }}>
-          <ArrowDown size={14} className={reduced ? "" : "animate-bounce"} aria-hidden="true" />
-          Scroll to explore
+          <div className="mt-8 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#414042]/80">
+            <ArrowDown size={14} aria-hidden="true" />
+            Scroll to explore
+          </div>
         </div>
       </div>
     </section>
@@ -155,7 +79,7 @@ function Hero() {
 function Origins() {
   return (
     <section style={{ background: "#F3EFE8" }}>
-      <div className="mx-auto max-w-[1240px] px-5 py-20 md:px-8 md:py-28">
+      <div className="mx-auto max-w-[1240px] px-5 py-8 md:px-8 md:py-12">
         <Reveal>
           <div
             className="mb-4 text-[11px] font-semibold uppercase tracking-[0.22em]"
@@ -185,7 +109,7 @@ function Origins() {
 function GhoshCup() {
   return (
     <section className="bg-white">
-      <div className="mx-auto max-w-[1240px] px-5 py-20 md:px-8 md:py-28">
+      <div className="mx-auto max-w-[1240px] px-5 py-8 md:px-8 md:py-12">
         <Reveal>
           <div
             className="mb-4 text-[11px] font-semibold uppercase tracking-[0.22em]"
@@ -229,7 +153,7 @@ function Lausanne() {
   const reduced = usePrefersReducedMotion();
   return (
     <section style={{ background: "#0D1830" }}>
-      <div className="mx-auto grid max-w-[1240px] gap-10 px-5 py-20 md:grid-cols-[1.3fr_1fr] md:items-center md:gap-16 md:px-8 md:py-28">
+      <div className="mx-auto grid max-w-[1240px] gap-7 px-5 py-8 md:grid-cols-[1.3fr_1fr] md:items-center md:gap-10 md:px-8 md:py-12">
         <Reveal>
           <div
             className="mb-4 text-[11px] font-semibold uppercase tracking-[0.22em]"
@@ -453,7 +377,7 @@ function Timeline() {
 
   return (
     <section style={{ background: "#FAFAFA" }}>
-      <div className="mx-auto max-w-[1240px] px-5 py-20 md:px-8 md:py-28">
+      <div className="mx-auto max-w-[1240px] px-5 py-8 md:px-8 md:py-12">
         <Reveal>
           <div
             className="mb-4 text-[11px] font-semibold uppercase tracking-[0.22em]"
@@ -541,7 +465,7 @@ function GlobalMovement() {
 
   return (
     <section className="bg-white">
-      <div className="mx-auto max-w-[1240px] px-5 py-20 md:px-8 md:py-28">
+      <div className="mx-auto max-w-[1240px] px-5 py-8 md:px-8 md:py-12">
         <Reveal>
           <div
             className="mb-4 text-[11px] font-semibold uppercase tracking-[0.22em]"
@@ -635,7 +559,7 @@ function Olympic() {
   const pct = (25 / 40) * 100;
   return (
     <section id="olympic" style={{ background: "#16264A" }}>
-      <div className="mx-auto grid max-w-[1240px] gap-10 px-5 py-20 md:grid-cols-[1.2fr_1fr] md:items-center md:gap-16 md:px-8 md:py-28">
+      <div className="mx-auto grid max-w-[1240px] gap-7 px-5 py-8 md:grid-cols-[1.2fr_1fr] md:items-center md:gap-10 md:px-8 md:py-12">
         <Reveal>
           <div
             className="mb-4 text-[11px] font-semibold uppercase tracking-[0.22em]"
@@ -706,7 +630,7 @@ function JoinMovement() {
   ];
   return (
     <section className="bg-white">
-      <div className="mx-auto max-w-[1240px] px-5 py-20 md:px-8 md:py-28">
+      <div className="mx-auto max-w-[1240px] px-5 py-8 md:px-8 md:py-12">
         <Reveal>
           <h2
             className="max-w-[18ch] text-[30px] leading-[1.08] tracking-[-0.015em] md:text-[42px]"
@@ -767,7 +691,7 @@ function KeepUpdated() {
   const subscribe = useServerFn(submitNewsletterSignup);
   return (
     <section style={{ background: "#FAAF40" }}>
-      <div className="mx-auto max-w-[1240px] px-5 py-16 md:px-8 md:py-20">
+      <div className="mx-auto max-w-[1240px] px-5 py-8 md:px-8 md:py-12">
         <div className="grid gap-8 md:grid-cols-[1fr_1fr] md:items-center">
           <div>
             <h2

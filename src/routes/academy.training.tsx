@@ -1,76 +1,49 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageShell, PageHeader, Section, Prose, ComingSoon } from "../components/page-shell";
-import { IYSF } from "../components/site-chrome";
+import { createFileRoute } from "@tanstack/react-router";
+import { Nav, Footer, IYSF } from "../components/site-chrome";
+import { SourceContent, DocumentSlot } from "../components/source-content";
+import source from "../../content/academy/training.md?raw";
 
-export const Route = createFileRoute("/academy/training")({
-  head: () => ({
-    meta: [
-      { title: "Training — IYSF Academy" },
-      {
-        name: "description",
-        content:
-          "IYSF's training pathway takes practitioners from foundational āsana practice toward competition-ready technique through structured drills.",
-      },
-      { property: "og:title", content: "Training — IYSF Academy" },
-      {
-        property: "og:description",
-        content: "From foundational āsana practice to competition-ready technique.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: TrainingPage,
-});
+export const Route = createFileRoute("/academy/training")({ component: TrainingPage });
 
 function TrainingPage() {
   return (
-    <PageShell>
-      <PageHeader
-        kicker="Academy — Training"
-        title="Building athletes from the ground up"
-        sub="Structured drills that bridge beginner-level postures to their more advanced expressions."
-        accent={IYSF.magenta}
-      />
-
-      <Section>
-        <Prose>
-          <p>
-            IYSF's training pathway is designed to take practitioners from foundational āsana practice
-            toward competition-ready technique, with structured drills that bridge beginner-level
-            postures to their more advanced expressions. The approach emphasizes that correct
-            alignment at the beginner level is what makes deeper, more demanding postures accessible
-            later.
-          </p>
-          <p>
-            Training is delivered through member federations and IYSF-certified coaches. Find your
-            national federation in the{" "}
-            <Link
-              to="/directory"
-              className="font-semibold hover:underline"
+    <div className="min-h-screen bg-white">
+      <Nav />
+      <main>
+        <header className="bg-[#FAFAFA]">
+          <div className="mx-auto max-w-[1100px] px-5 py-12 md:px-8 md:py-16">
+            <p
+              className="text-[11px] font-bold uppercase tracking-[.2em]"
               style={{ color: IYSF.blue }}
             >
-              directory
-            </Link>
-            , or meet the{" "}
-            <Link
-              to="/about/international-coaches"
-              className="font-semibold hover:underline"
-              style={{ color: IYSF.blue }}
+              Education · Training
+            </p>
+            <h1
+              className="mt-3 text-4xl font-extrabold md:text-6xl"
+              style={{ fontFamily: "var(--font-display)", color: IYSF.charcoal }}
             >
-              international coaching panel
-            </Link>
-            .
-          </p>
-        </Prose>
-        <div className="mt-8">
-          <ComingSoon
-            title="Curriculum detail coming soon"
-            body="Specific curriculum structure, levels and course duration are being finalized and will be published here once confirmed."
-            cta={{ label: "Judging certification tiers", to: "/academy/judging" }}
+              Training
+            </h1>
+          </div>
+        </header>
+        <section className="mx-auto max-w-[1100px] space-y-6 px-5 py-10 md:px-8 md:py-14">
+          <SourceContent source={source} />
+          <a
+            href="https://iysf.learnworlds.com/contact"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center rounded-md px-4 py-3 text-sm font-semibold text-white"
+            style={{ background: IYSF.blue }}
+          >
+            Contact us
+          </a>
+          <DocumentSlot
+            label="Coaching manual"
+            path="/documents/academy/coaching/IYSF_Coaching_Manual_v2.pdf"
           />
-        </div>
-      </Section>
-    </PageShell>
+        </section>
+      </main>
+      <Footer />
+    </div>
   );
 }

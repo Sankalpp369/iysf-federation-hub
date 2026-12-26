@@ -2,19 +2,6 @@ import { Download, Mail } from "lucide-react";
 import { MobileCollapse } from "./mobile-more";
 import { Link } from "@tanstack/react-router";
 
-export function TrackIcon({ color }: { color: string }) {
-  return (
-    <svg viewBox="0 0 48 48" className="h-10 w-10" aria-hidden="true">
-      <circle cx="24" cy="9" r="2.8" fill={color} />
-      <line x1="24" y1="12" x2="24" y2="28" stroke={color} strokeWidth="2.6" strokeLinecap="round" />
-      <line x1="24" y1="16" x2="12" y2="8" stroke={color} strokeWidth="2.6" strokeLinecap="round" />
-      <line x1="24" y1="16" x2="36" y2="8" stroke={color} strokeWidth="2.6" strokeLinecap="round" />
-      <line x1="24" y1="28" x2="16" y2="42" stroke={color} strokeWidth="2.6" strokeLinecap="round" />
-      <line x1="24" y1="28" x2="32" y2="42" stroke={color} strokeWidth="2.6" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 export type Tier = { name: string; desc: string };
 export type Guide = { title: string; desc: string; pdf: string };
 

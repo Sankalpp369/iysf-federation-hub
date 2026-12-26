@@ -24,14 +24,15 @@ export const Route = createFileRoute("/about/champions")({
 
 function ChampionsPage() {
   return (
-    <PageShell>
+    <PageShell compact>
       <PageHeader
+        compact
         kicker="About — Champions"
         title="Celebrating our champions"
         sub="Every IYSF World Championship crowns titleholders across youth, adult, and masters divisions."
       />
 
-      <Section>
+      <Section compact>
         <Prose>
           <p>
             Every IYSF World Championship crowns titleholders across youth, adult, and masters

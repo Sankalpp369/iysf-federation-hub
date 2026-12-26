@@ -3,8 +3,8 @@ import { listFeedPosts, listPublicCmsUrls } from "@/lib/cms.functions";
 import { SITE_URL } from "@/lib/blocks";
 
 const STATIC = [
-  "/", "/news", "/events", "/events/world-championship-2026", "/rules", "/results", "/academy", "/academy/training",
-  "/academy/judging", "/academy/coaching", "/directory", "/sponsorship", "/donate", "/contact", "/join-us", "/privacy",
+  "/", "/news", "/events", "/rules", "/results", "/academy", "/academy/training",
+  "/academy/judging", "/academy/coaching", "/directory", "/sponsorship", "/contact", "/join-us", "/privacy",
   "/about/history", "/about/governance", "/about/executive-committee", "/about/champions", "/about/yoga-as-a-sport",
   "/about/international-judges", "/about/international-coaches", "/about/athletes-commission", "/about/technical-committee",
 ];

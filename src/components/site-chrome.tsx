@@ -3,7 +3,6 @@ import { Menu, X, Facebook, Instagram, Youtube, ChevronDown } from "lucide-react
 import { Link } from "@tanstack/react-router";
 import logoSrc from "../assets/iysf-logo.png";
 import { useSession } from "@/hooks/use-session";
-import { WORLD_CHAMPIONSHIP_2026 } from "@/data/iysf";
 
 export const IYSF = {
   blue: "#4298D3",
@@ -14,6 +13,7 @@ export const IYSF = {
   blueLine: "rgba(66,152,211,0.28)",
   blueShadow: "0 14px 34px -18px rgba(66,152,211,0.55)",
 } as const;
+export const DONATE_URL = "https://donate.stripe.com/5kA17bga005v9q07st";
 
 export function IysfWordmark({ light = false, compact = false }: { light?: boolean; compact?: boolean }) {
   return (
@@ -42,6 +42,7 @@ const ABOUT_ITEMS: Item[] = [
   { label: "Governance", to: "/about/governance" },
   { label: "Executive Committee", to: "/about/executive-committee" },
   { label: "Champions", to: "/about/champions" },
+  { label: "Athletes", to: "/about/athletes" },
   { label: "Yoga as a Sport", to: "/about/yoga-as-a-sport" },
   { label: "International Judges", to: "/about/international-judges" },
   { label: "International Coaches", to: "/about/international-coaches" },
@@ -85,7 +86,7 @@ export const FOOTER_GROUPS: { title: string; links: Item[] }[] = [
     { label: "Academy", to: "/academy" },
     { label: "Directory", to: "/directory" },
     { label: "Sponsorship", to: "/sponsorship" },
-    { label: "Donate", to: "/donate" },
+    { label: "Donate", to: DONATE_URL },
     { label: "Contact", to: "/contact" },
   ] },
   { title: "Legal", links: [{ label: "Privacy", to: "/privacy" }] },
@@ -173,18 +174,6 @@ export function Nav() {
 
   return (
     <>
-    {/* Announcement banner — single tappable row, safe-area aware */}
-    <Link
-      to="/events/world-championship-2026"
-      className="iysf-safe-top flex min-h-8 w-full max-w-full items-center justify-center overflow-hidden px-4 text-center text-[11px] font-bold uppercase leading-none tracking-[0.12em] text-white transition-opacity hover:opacity-90 sm:text-[12px] sm:tracking-[0.18em]"
-      style={{ background: IYSF.magenta, fontFamily: "var(--font-sans)" }}
-      aria-label={`View ${WORLD_CHAMPIONSHIP_2026.name} in ${WORLD_CHAMPIONSHIP_2026.location}, ${WORLD_CHAMPIONSHIP_2026.countryName}, ${WORLD_CHAMPIONSHIP_2026.date}`}
-    >
-      {/* Short label on small phones so it never wraps */}
-      <span className="truncate sm:hidden">{WORLD_CHAMPIONSHIP_2026.edition} World Yogasana · {WORLD_CHAMPIONSHIP_2026.countryName} · {WORLD_CHAMPIONSHIP_2026.date.replace("December", "Dec").replace(", 2026", "")} →</span>
-      {/* Full label from sm breakpoint up */}
-      <span className="hidden truncate sm:inline">Register Now — {WORLD_CHAMPIONSHIP_2026.name} · {WORLD_CHAMPIONSHIP_2026.location}, {WORLD_CHAMPIONSHIP_2026.countryName} · {WORLD_CHAMPIONSHIP_2026.date} →</span>
-    </Link>
 
     <header
       className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur"
@@ -225,6 +214,7 @@ export function Nav() {
               />
             </Link>
           ))}
+          <a href={DONATE_URL} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-9 items-center rounded-md px-3 text-[11px] font-extrabold tracking-[0.12em] text-white ${FOCUS}`} style={{ background: IYSF.magenta }}>DONATE</a>
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
@@ -241,13 +231,6 @@ export function Nav() {
             style={{ color: IYSF.charcoal }}
           >
             {session ? "My account" : "Log in"}
-          </Link>
-          <Link
-            to="/donate"
-            className={`hidden min-h-11 items-center rounded text-[13px] font-semibold underline-offset-4 hover:underline lg:inline-flex ${FOCUS}`}
-            style={{ color: IYSF.blue }}
-          >
-            Donate
           </Link>
           <Link
             to="/join-us"
@@ -309,12 +292,10 @@ export function Nav() {
               {TAIL_LINKS.map((l) => (
                 <MobileLink key={l.label} to={l.to} label={l.label} onDone={() => setOpen(false)} />
               ))}
+              <a href={DONATE_URL} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className={`mt-1 flex min-h-11 items-center justify-center rounded-[10px] px-3 text-center text-base font-bold text-white ${FOCUS}`} style={{ background: IYSF.magenta }}>DONATE</a>
               <div className="my-2 h-px" style={{ background: IYSF.blueLine }} />
               <MobileLink to="/contact" label="Contact" onDone={() => setOpen(false)} />
               <MobileLink to={session ? "/dashboard" : "/login"} label={session ? "My account" : "Log in"} onDone={() => setOpen(false)} />
-              <Link to="/donate" onClick={() => setOpen(false)} className={`mt-1 flex min-h-11 items-center justify-center rounded-[10px] border-2 px-3 text-center text-base font-bold ${FOCUS}`} style={{ borderColor: IYSF.blue, color: IYSF.blue }}>
-                Donate
-              </Link>
             </nav>
           </div>
         </div>
@@ -431,7 +412,7 @@ function FooterInner({ minimal = false }: { minimal?: boolean }) {
               <ul>
                 {g.links.map((l) => (
                   <li key={l.label}>
-                    <Link to={l.to} className={`flex min-h-11 items-center text-xs text-white/90 hover:text-white md:min-h-7 ${FOCUS}`}>{l.label}</Link>
+                    {l.label === "Donate" ? <a href={l.to} target="_blank" rel="noopener noreferrer" className={`flex min-h-11 items-center text-xs text-white/90 hover:text-white md:min-h-7 ${FOCUS}`}>{l.label}</a> : <Link to={l.to} className={`flex min-h-11 items-center text-xs text-white/90 hover:text-white md:min-h-7 ${FOCUS}`}>{l.label}</Link>}
                   </li>
                 ))}
               </ul>

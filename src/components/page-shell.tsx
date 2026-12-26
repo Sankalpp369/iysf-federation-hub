@@ -9,15 +9,17 @@ export function PageHeader({
   title,
   sub,
   accent = IYSF.blue,
+  compact = false,
 }: {
   kicker: string;
   title: string;
   sub?: string;
   accent?: string;
+  compact?: boolean;
 }) {
   return (
     <section className="bg-white">
-      <div className="mx-auto max-w-[1240px] px-5 pt-14 pb-8 md:px-8 md:pt-20 md:pb-10">
+      <div className={`mx-auto max-w-[1240px] px-5 md:px-8 ${compact ? "py-8 md:py-10" : "pt-14 pb-8 md:pt-20 md:pb-10"}`}>
         <div
           className="mb-3 text-[11px] font-semibold uppercase tracking-[0.22em]"
           style={{ color: accent }}
@@ -46,12 +48,14 @@ export function Section({
   kicker,
   tint = false,
   accent = IYSF.blue,
+  compact = false,
   children,
 }: {
   heading?: string;
   kicker?: string;
   tint?: boolean;
   accent?: string;
+  compact?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -63,7 +67,7 @@ export function Section({
           : { background: "#fff" }
       }
     >
-      <div className="mx-auto max-w-[1240px] px-5 py-14 md:px-8 md:py-16">
+      <div className={`mx-auto max-w-[1240px] px-5 md:px-8 ${compact ? "py-8 md:py-12" : "py-14 md:py-16"}`}>
         {kicker && (
           <div
             className="mb-3 text-[11px] font-semibold uppercase tracking-[0.22em]"
@@ -227,10 +231,10 @@ export function ComingSoon({
   );
 }
 
-export function JoinCta() {
+export function JoinCta({ compact = false }: { compact?: boolean }) {
   return (
     <section style={{ background: IYSF.orange }}>
-      <div className="mx-auto flex max-w-[1240px] flex-col items-start gap-5 px-5 py-12 md:flex-row md:items-center md:justify-between md:px-8">
+      <div className={`mx-auto flex max-w-[1240px] flex-col items-start gap-5 px-5 md:flex-row md:items-center md:justify-between md:px-8 ${compact ? "py-8 md:py-10" : "py-12"}`}>
         <div>
           <h2
             className="text-[24px] leading-tight md:text-[30px]"
@@ -264,12 +268,12 @@ export function JoinCta() {
   );
 }
 
-export function PageShell({ children }: { children: ReactNode }) {
+export function PageShell({ children, compact = false }: { children: ReactNode; compact?: boolean }) {
   return (
     <div style={{ fontFamily: "var(--font-sans)", color: "#414042" }} className="bg-white">
       <Nav />
       <main>{children}</main>
-      <JoinCta />
+      <JoinCta compact={compact} />
       <Footer />
     </div>
   );
